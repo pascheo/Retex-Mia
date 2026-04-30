@@ -1,0 +1,81 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Direction {
+  id       Int        @id @default(autoincrement())
+  nom      String     @unique
+  reponses Reponse[]
+  repondants Repondant[]
+}
+
+model Repondant {
+  id          Int       @id @default(autoincrement())
+  nom         String
+  prenom      String
+  directionId Int
+  direction   Direction @relation(fields: [directionId], references: [id])
+  reponses    Reponse[]
+  createdAt   DateTime  @default(now())
+}
+
+model Reponse {
+  id              Int        @id @default(autoincrement())
+  repondantId     Int
+  repondant       Repondant  @relation(fields: [repondantId], references: [id])
+  directionId     Int
+  direction       Direction  @relation(fields: [directionId], references: [id])
+  casUsage        String
+
+  a1_adequation         Int?
+  a2_richesse           Int?
+  a3_valeur             Int?
+  a_commentaire         String?
+
+  b1_prise_en_main      Int?
+  b2_ergonomie          Int?
+  b3_rapidite           Int?
+  b_commentaire         String?
+
+  c1_precision          Int?
+  c2_pertinence         Int?
+  c3_cas_limites        Int?
+  c_commentaire         String?
+
+  d1_integration_simple  Int?
+  d2_integration_analyse Int?
+  d3_integration_limites Int?
+  d4_assistant_config    Int?
+  d5_assistant_partage   Int?
+  d6_assistant_coherence Int?
+  d_commentaire          String?
+
+  e1_confidentialite    Int?
+  e2_rgpd               Int?
+  e_commentaire         String?
+
+  f1_integration_outils Int?
+  f2_potentiel_adoption Int?
+  f3_formation          Int?
+  f_commentaire         String?
+
+  g1_points_positifs    String?
+  g2_freins             String?
+  g3_hallucinations     String?
+  g4_recommandation     String?
+  g5_autres             String?
+
+  soumisLe    DateTime @default(now())
+}
+
+model AdminUser {
+  id           Int      @id @default(autoincrement())
+  login        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+}

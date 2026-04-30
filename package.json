@@ -1,0 +1,29 @@
+{
+  "name": "retex-mia",
+  "version": "1.0.0",
+  "description": "REX POC MIA Artemia — CD78",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "concurrently \"nodemon src/server.js\" \"npm run dev --prefix client\"",
+    "start": "node src/server.js",
+    "build": "npm run build --prefix client",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev",
+    "prisma:seed": "node prisma/seed.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.27.0",
+    "@prisma/client": "^5.19.0",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "docx": "^8.5.0",
+    "express": "^4.21.0",
+    "jsonwebtoken": "^9.0.2",
+    "json2csv": "^6.0.0-alpha.2"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "nodemon": "^3.1.4",
+    "prisma": "^5.19.0"
+  }
+}
